@@ -38,9 +38,9 @@ const Problem = () => {
           </ul>
 
           <div className="pt-4">
-            <p className="body-md text-muted-foreground max-w-2xl mx-auto">
-              Implementar tecnologia sem critério aumenta custo, retrabalho e vulnerabilidades — digitais, jurídicas e operacionais.
-            </p>
+          <p className="body-md text-muted-foreground max-w-2xl mx-auto">
+            Implementar tecnologia sem critério aumenta custo, gera retrabalho e muitas vulnerabilidades — digitais, jurídicas e operacionais.
+          </p>
           </div>
         </div>
       </div>
