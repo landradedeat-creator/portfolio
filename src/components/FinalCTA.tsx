@@ -26,7 +26,9 @@ const FinalCTA = () => {
               Falar comigo no WhatsApp
             </a>
             <a
-              href="#book"
+              href="https://drive.google.com/file/d/1o_KRoUimxXa_JpHo_qIAU7K8wiIqZjYR/view?usp=drive_link"
+              target="_blank"
+              rel="noopener noreferrer"
               className="btn-secondary"
             >
               <Download className="w-5 h-5" />
