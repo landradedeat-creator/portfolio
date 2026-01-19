@@ -29,7 +29,7 @@ const Hero = () => {
 
             <div className="flex flex-col sm:flex-row gap-4 animate-fade-in-up animation-delay-300">
               <a
-                href="https://wa.me/5511999999999"
+                href="https://wa.me/message/JWMGYJASEJXYL1"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="btn-primary"
