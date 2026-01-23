@@ -33,48 +33,106 @@ const About = () => {
   return (
     <section className="section-padding bg-background">
       <div className="container-custom">
-        <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+        <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-start">
           {/* Image */}
-          <div className="relative">
+          <div className="relative lg:sticky lg:top-20">
             <div className="aspect-[4/5] overflow-hidden bg-muted">
               <img
                 src={lucasAbout}
                 alt="Lucas Andrade"
-                className="w-full h-full object-cover"
+                className="w-full h-full object-cover grayscale-[15%] contrast-[1.02]"
               />
             </div>
-            <div className="absolute -top-4 -left-4 w-24 h-24 border border-foreground/10 -z-10" />
+            <div className="absolute -top-4 -left-4 w-32 h-32 border border-foreground/10 -z-10" />
+            <div className="absolute -bottom-4 -right-4 w-32 h-32 border border-foreground/10 -z-10" />
           </div>
 
           {/* Content */}
-          <div className="space-y-8">
+          <div className="space-y-10">
             <div className="space-y-6">
-              <p className="text-sm font-medium tracking-widest uppercase text-muted-foreground">
+              <p className="text-sm font-medium tracking-[0.3em] uppercase text-muted-foreground">
                 Sobre
               </p>
               <h2 className="heading-lg text-foreground">
-                Pense antes de automatizar.
+                Sou Lucas Andrade.
               </h2>
             </div>
 
             <div className="divider" />
 
+            {/* Narrative */}
             <div className="space-y-6 body-md text-muted-foreground">
               <p>
-                Lucas Andrade atua na interseção entre tecnologia, risco, governança e decisão.
+                Policial civil por formação prática.
+                <br />
+                Jurista por método.
+                <br />
+                Especialista em tecnologia por necessidade histórica.
               </p>
+              
+              <p className="text-foreground">
+                Fui o primeiro Encarregado de Proteção de Dados da história da SEPOL/RJ — não por indicação política, mas por entender antes de muitos para onde o sistema estava indo.
+              </p>
+              
               <p>
-                Sua experiência vem de ambientes onde errar custa caro e responsabilidade não é discurso — é prática.
+                Enquanto a maioria ainda discutia se a transformação digital era "moda", eu já estava resolvendo:
+              </p>
+              
+              <ul className="space-y-3 pl-6 border-l-2 border-foreground/10">
+                <li>governança de dados em ambientes sensíveis</li>
+                <li>decisões estratégicas sob risco jurídico</li>
+                <li>implementação de tecnologia em estruturas avessas à mudança</li>
+              </ul>
+              
+              <p className="text-foreground font-medium">
+                Aprendi cedo que o sistema é feito de pessoas — e que quem entende pessoas consegue mudar instituições.
+              </p>
+            </div>
+
+            <div className="divider" />
+
+            {/* Book Reference */}
+            <div className="space-y-6 body-md text-muted-foreground">
+              <p>
+                Essa trajetória deu origem ao livro <span className="text-foreground font-serif italic">Desobediência Criativa</span>, que disponibilizo gratuitamente porque acredito em uma tese simples e perigosa:
+              </p>
+              
+              <p className="text-foreground font-medium text-lg">
+                conhecimento certo, na mão certa, muda estruturas inteiras.
+              </p>
+            </div>
+
+            <div className="divider" />
+
+            {/* Current Work */}
+            <div className="space-y-6 body-md text-muted-foreground">
+              <p>
+                Meu trabalho hoje é ajudar líderes, gestores e organizações a:
+              </p>
+              
+              <ul className="space-y-3 pl-6 border-l-2 border-foreground/10">
+                <li>enxergar riscos invisíveis</li>
+                <li>tomar decisões melhores</li>
+                <li>construir soluções que sobrevivem ao mundo real</li>
+              </ul>
+            </div>
+
+            <div className="divider" />
+
+            {/* Closing */}
+            <div className="space-y-4 body-md">
+              <p className="text-muted-foreground">
+                Se você leu o livro, já sabe:
               </p>
               <p className="text-foreground font-medium">
-                Ele não vende ferramentas.
+                o convite não é para concordar comigo.
                 <br />
-                Ajuda líderes a decidir quando, como e se a tecnologia deve ser aplicada.
+                É para ser um desobediente criativo e operar a mudança.
               </p>
             </div>
 
             {/* Social Links */}
-            <div className="flex items-center gap-3 pt-4">
+            <div className="flex items-center gap-3 pt-6">
               {socialLinks.map((link) => (
                 <a
                   key={link.name}

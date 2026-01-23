@@ -3,29 +3,39 @@ import lucasHero from "@/assets/lucas-hero.jpg";
 
 const Hero = () => {
   return (
-    <section className="min-h-screen flex items-center bg-background">
+    <section className="min-h-screen flex items-center bg-background relative">
       <div className="container-custom w-full">
-        <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center py-16 lg:py-0">
+        <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center py-20 lg:py-0">
           {/* Text Content */}
-          <div className="order-2 lg:order-1 space-y-8">
-            <div className="space-y-6 animate-fade-in-up">
-              <h1 className="heading-xl text-foreground text-balance">
-                Tecnologia é ferramenta.
-                <br />
-                <span className="text-muted-foreground">Decisão é critério.</span>
+          <div className="order-2 lg:order-1 space-y-10">
+            <div className="space-y-8 animate-fade-in-up">
+              {/* Name */}
+              <p className="text-sm font-medium tracking-[0.3em] uppercase text-muted-foreground">
+                Lucas Andrade
+              </p>
+              
+              <h1 className="heading-xl text-foreground">
+                Arquitetando decisões em ambientes complexos
               </h1>
               
-              <p className="body-lg text-muted-foreground max-w-xl">
-                Ajudando líderes a implementar tecnologia com segurança e eficácia — não por moda, mas por necessidade real.
+              <p className="body-lg text-muted-foreground max-w-xl leading-relaxed">
+                Transformo tecnologia, direito e gestão em vantagem estratégica real para organizações que precisam decidir melhor, agir com segurança e deixar legado — mesmo dentro de sistemas rígidos.
               </p>
             </div>
 
             <div className="divider animate-fade-in-up animation-delay-100" />
 
-            <p className="body-md text-muted-foreground max-w-lg animate-fade-in-up animation-delay-200">
-              Transformar processos com tecnologia exige mais do que software.
-              Exige governança, clareza de risco e decisão fundamentada.
-            </p>
+            <div className="space-y-6 animate-fade-in-up animation-delay-200">
+              <p className="body-md text-foreground font-medium">
+                Não trabalho para "otimizar processos".
+                <br />
+                Trabalho para mudar o jogo por dentro.
+              </p>
+              
+              <p className="body-md text-muted-foreground italic">
+                Se você sente que o sistema pode funcionar melhor — e está disposto a pagar o preço para isso — continue.
+              </p>
+            </div>
 
             <div className="flex flex-col sm:flex-row gap-4 animate-fade-in-up animation-delay-300">
               <a
@@ -52,15 +62,15 @@ const Hero = () => {
           {/* Hero Image */}
           <div className="order-1 lg:order-2 animate-fade-in-up animation-delay-200">
             <div className="relative">
-              <div className="aspect-[4/5] overflow-hidden bg-muted">
+              <div className="aspect-[3/4] overflow-hidden bg-muted">
                 <img
                   src={lucasHero}
-                  alt="Lucas Andrade - Consultor em Tecnologia e Governança"
-                  className="w-full h-full object-cover object-top"
+                  alt="Lucas Andrade - Estrategista em Decisão e Governança"
+                  className="w-full h-full object-cover object-top grayscale-[20%] contrast-[1.05]"
                 />
               </div>
-              {/* Subtle decorative element */}
-              <div className="absolute -bottom-4 -right-4 w-32 h-32 border border-foreground/10 -z-10" />
+              {/* Decorative frame */}
+              <div className="absolute -bottom-6 -right-6 w-full h-full border border-foreground/10 -z-10" />
             </div>
           </div>
         </div>
