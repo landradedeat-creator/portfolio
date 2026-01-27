@@ -13,44 +13,34 @@ const ThreadsIcon = () => (
 
 const About = () => {
   const socialLinks = [
-    {
-      name: "Instagram",
-      href: "https://www.instagram.com/lucas_andrade.lgpd",
-      icon: Instagram,
-    },
-    {
-      name: "Threads",
-      href: "https://www.threads.com/@lucas_andrade.lgpd",
-      icon: ThreadsIcon,
-    },
-    {
-      name: "LinkedIn",
-      href: "https://www.linkedin.com/in/lucas-andrade-49663a205",
-      icon: Linkedin,
-    },
+    { name: "Instagram", href: "https://www.instagram.com/lucas_andrade.lgpd", icon: Instagram },
+    { name: "Threads", href: "https://www.threads.com/@lucas_andrade.lgpd", icon: ThreadsIcon },
+    { name: "LinkedIn", href: "https://www.linkedin.com/in/lucas-andrade-49663a205", icon: Linkedin },
   ];
 
   return (
-    <section className="section-padding bg-background">
+    <section className="section-padding-sm bg-background">
       <div className="container-custom">
-        <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-start">
-          {/* Image */}
-          <div className="relative lg:sticky lg:top-20">
-            <div className="aspect-[4/5] overflow-hidden bg-muted">
-              <img
-                src={lucasAbout}
-                alt="Lucas Andrade"
-                className="w-full h-full object-cover grayscale-[15%] contrast-[1.02]"
-              />
+        <div className="grid lg:grid-cols-5 gap-8 lg:gap-12 items-start">
+          {/* Image - Smaller on desktop */}
+          <div className="lg:col-span-2 lg:sticky lg:top-20">
+            <div className="relative max-w-sm mx-auto lg:max-w-none">
+              <div className="aspect-[4/5] overflow-hidden bg-muted">
+                <img
+                  src={lucasAbout}
+                  alt="Lucas Andrade"
+                  className="w-full h-full object-cover grayscale-[15%] contrast-[1.02]"
+                />
+              </div>
+              <div className="absolute -top-3 -left-3 w-24 h-24 border border-foreground/10 -z-10 hidden sm:block" />
+              <div className="absolute -bottom-3 -right-3 w-24 h-24 border border-foreground/10 -z-10 hidden sm:block" />
             </div>
-            <div className="absolute -top-4 -left-4 w-32 h-32 border border-foreground/10 -z-10" />
-            <div className="absolute -bottom-4 -right-4 w-32 h-32 border border-foreground/10 -z-10" />
           </div>
 
-          {/* Content */}
-          <div className="space-y-10">
-            <div className="space-y-6">
-              <p className="text-sm font-medium tracking-[0.3em] uppercase text-muted-foreground">
+          {/* Content - 3 columns */}
+          <div className="lg:col-span-3 space-y-6">
+            <div className="space-y-3">
+              <p className="text-xs sm:text-sm font-semibold tracking-[0.2em] uppercase text-muted-foreground">
                 Sobre
               </p>
               <h2 className="heading-lg text-foreground">
@@ -58,93 +48,80 @@ const About = () => {
               </h2>
             </div>
 
-            <div className="divider" />
+            {/* Compact Bio Grid */}
+            <div className="grid sm:grid-cols-3 gap-4 py-4 border-y border-foreground/10">
+              <div className="text-center sm:text-left">
+                <p className="text-xs text-muted-foreground uppercase tracking-wide mb-1">Formação</p>
+                <p className="text-sm font-medium text-foreground">Policial civil</p>
+              </div>
+              <div className="text-center sm:text-left">
+                <p className="text-xs text-muted-foreground uppercase tracking-wide mb-1">Método</p>
+                <p className="text-sm font-medium text-foreground">Jurista</p>
+              </div>
+              <div className="text-center sm:text-left">
+                <p className="text-xs text-muted-foreground uppercase tracking-wide mb-1">Especialização</p>
+                <p className="text-sm font-medium text-foreground">Tecnologia</p>
+              </div>
+            </div>
 
-            {/* Narrative */}
-            <div className="space-y-6 body-md text-muted-foreground">
-              <p>
-                Policial civil por formação prática.
-                <br />
-                Jurista por método.
-                <br />
-                Especialista em tecnologia por necessidade histórica.
-              </p>
-              
-              <p className="text-foreground">
+            {/* Narrative - More compact */}
+            <div className="space-y-4 text-sm text-muted-foreground">
+              <p className="text-foreground font-medium">
                 Fui o primeiro Encarregado de Proteção de Dados da história da SEPOL/RJ — não por indicação política, mas por entender antes de muitos para onde o sistema estava indo.
               </p>
               
               <p>
-                Enquanto a maioria ainda discutia se a transformação digital era "moda", eu já estava resolvendo:
+                Enquanto a maioria ainda discutia se a transformação digital era "moda", eu já estava resolvendo: governança de dados em ambientes sensíveis, decisões estratégicas sob risco jurídico e implementação de tecnologia em estruturas avessas à mudança.
               </p>
-              
-              <ul className="space-y-3 pl-6 border-l-2 border-foreground/10">
-                <li>governança de dados em ambientes sensíveis</li>
-                <li>decisões estratégicas sob risco jurídico</li>
-                <li>implementação de tecnologia em estruturas avessas à mudança</li>
-              </ul>
               
               <p className="text-foreground font-medium">
                 Aprendi cedo que o sistema é feito de pessoas — e que quem entende pessoas consegue mudar instituições.
               </p>
             </div>
 
-            <div className="divider" />
-
-            {/* Book Reference */}
-            <div className="space-y-6 body-md text-muted-foreground">
-              <p>
-                Essa trajetória deu origem ao livro <span className="text-foreground font-serif italic">Desobediência Criativa</span>, que disponibilizo gratuitamente porque acredito em uma tese simples e perigosa:
+            {/* Book Reference - Highlighted */}
+            <div className="bg-secondary p-5 space-y-3">
+              <p className="text-sm text-muted-foreground">
+                Essa trajetória deu origem ao livro <span className="text-foreground font-serif italic">Desobediência Criativa</span>, disponível gratuitamente porque:
               </p>
-              
-              <p className="text-foreground font-medium text-lg">
-                conhecimento certo, na mão certa, muda estruturas inteiras.
+              <p className="text-sm text-foreground font-semibold">
+                Conhecimento certo, na mão certa, muda estruturas inteiras.
               </p>
             </div>
 
-            <div className="divider" />
-
-            {/* Current Work */}
-            <div className="space-y-6 body-md text-muted-foreground">
-              <p>
+            {/* What I Do - Compact */}
+            <div className="space-y-3">
+              <p className="text-sm text-foreground font-medium">
                 Meu trabalho hoje é ajudar líderes, gestores e organizações a:
               </p>
-              
-              <ul className="space-y-3 pl-6 border-l-2 border-foreground/10">
-                <li>enxergar riscos invisíveis</li>
-                <li>tomar decisões melhores</li>
-                <li>construir soluções que sobrevivem ao mundo real</li>
-              </ul>
+              <div className="flex flex-wrap gap-2">
+                {["Enxergar riscos invisíveis", "Tomar decisões melhores", "Construir soluções reais"].map((item, i) => (
+                  <span key={i} className="text-xs px-3 py-1.5 bg-foreground/5 text-foreground/80 rounded-sm">
+                    {item}
+                  </span>
+                ))}
+              </div>
             </div>
 
-            <div className="divider" />
-
-            {/* Closing */}
-            <div className="space-y-4 body-md">
-              <p className="text-muted-foreground">
-                Se você leu o livro, já sabe:
+            {/* Closing + Social */}
+            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pt-4 border-t border-foreground/10">
+              <p className="text-sm text-muted-foreground">
+                O convite não é para concordar comigo. <span className="text-foreground font-medium">É para operar a mudança.</span>
               </p>
-              <p className="text-foreground font-medium">
-                o convite não é para concordar comigo.
-                <br />
-                É para ser um desobediente criativo e operar a mudança.
-              </p>
-            </div>
-
-            {/* Social Links */}
-            <div className="flex items-center gap-3 pt-6">
-              {socialLinks.map((link) => (
-                <a
-                  key={link.name}
-                  href={link.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="social-link"
-                  aria-label={link.name}
-                >
-                  <link.icon className="w-5 h-5" />
-                </a>
-              ))}
+              <div className="flex items-center gap-2">
+                {socialLinks.map((link) => (
+                  <a
+                    key={link.name}
+                    href={link.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="social-link"
+                    aria-label={link.name}
+                  >
+                    <link.icon className="w-4 h-4" />
+                  </a>
+                ))}
+              </div>
             </div>
           </div>
         </div>

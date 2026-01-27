@@ -1,105 +1,93 @@
+import { Target, Shield, Brain, GraduationCap } from "lucide-react";
+
 const Services = () => {
   const services = [
     {
+      icon: Target,
       title: "Estratégia em Transformação Digital e Governança",
       subtitle: "Para organizações que precisam modernizar sem improvisar.",
-      description: "Desenho e acompanho estratégias de transformação digital com foco em:",
-      points: ["pessoas", "decisões", "sustentabilidade institucional"],
+      points: ["Pessoas", "Decisões", "Sustentabilidade institucional"],
       closing: "Tecnologia aqui é ferramenta — não fetiche.",
     },
     {
+      icon: Shield,
       title: "Governança de Dados, LGPD e Ambientes Sensíveis",
       subtitle: "Para quem lida com dados críticos e não pode errar.",
-      description: "Atuo na construção de:",
-      points: [
-        "modelos de governança de dados",
-        "estruturas de proteção jurídica e técnica",
-        "decisões orientadas por risco real, não por checklist",
-      ],
+      points: ["Modelos de governança de dados", "Estruturas de proteção jurídica e técnica", "Decisões orientadas por risco real"],
       closing: "Ideal para setores público, saúde, segurança e empresas reguladas.",
     },
     {
+      icon: Brain,
       title: "Arquitetura de Decisão e Gestão de Risco",
       subtitle: "Para líderes que precisam decidir sob pressão.",
-      description: "Ajudo gestores a:",
-      points: [
-        "estruturar decisões complexas",
-        "reduzir incerteza",
-        "alinhar pessoas, processos e tecnologia",
-      ],
-      closing: "Decisão ruim custa caro.\nDecisão bem desenhada vira vantagem competitiva.",
+      points: ["Estruturar decisões complexas", "Reduzir incerteza", "Alinhar pessoas, processos e tecnologia"],
+      closing: "Decisão ruim custa caro. Decisão bem desenhada vira vantagem competitiva.",
     },
     {
+      icon: GraduationCap,
       title: "Educação Estratégica e Formação de Lideranças",
       subtitle: "Para quem quer formar times que pensam — não apenas executam.",
-      description: "Aulas, workshops e programas baseados nos princípios da desobediência criativa:",
-      points: [
-        "pensamento crítico",
-        "autonomia responsável",
-        "liderança distribuída",
-      ],
-      closing: "Não ensino ferramentas.\nEnsino como usar o sistema para transformá-lo.",
+      points: ["Pensamento crítico", "Autonomia responsável", "Liderança distribuída"],
+      closing: "Não ensino ferramentas. Ensino como usar o sistema para transformá-lo.",
     },
   ];
 
   return (
-    <section id="servicos" className="section-padding bg-background">
+    <section id="servicos" className="section-padding bg-secondary">
       <div className="container-custom">
         {/* Header */}
-        <div className="max-w-3xl mx-auto text-center space-y-6 mb-20">
-          <p className="text-sm font-medium tracking-[0.3em] uppercase text-muted-foreground">
+        <div className="text-center mb-10 lg:mb-12">
+          <p className="text-xs sm:text-sm font-semibold tracking-[0.2em] uppercase text-muted-foreground mb-3">
             Serviços
           </p>
           <h2 className="heading-lg text-foreground">
             Propostas de Impacto
           </h2>
-          <div className="divider mx-auto" />
         </div>
 
-        {/* Services Grid */}
-        <div className="grid md:grid-cols-2 gap-8 lg:gap-12">
+        {/* Services Grid - 2 columns on desktop */}
+        <div className="grid md:grid-cols-2 gap-5 lg:gap-6">
           {services.map((service, index) => (
             <div
               key={index}
-              className="group relative p-8 lg:p-10 border border-foreground/10 hover:border-foreground/20 transition-all duration-500"
+              className="group bg-background p-5 lg:p-6 border border-foreground/5 hover:border-foreground/15 transition-all duration-300"
             >
-              {/* Service Number */}
-              <span className="absolute top-8 right-8 text-6xl font-serif text-foreground/5 group-hover:text-foreground/10 transition-colors duration-500">
-                {String(index + 1).padStart(2, "0")}
-              </span>
+              <div className="flex gap-4">
+                {/* Icon */}
+                <div className="flex-shrink-0">
+                  <div className="w-10 h-10 lg:w-12 lg:h-12 flex items-center justify-center bg-primary/5 text-primary">
+                    <service.icon className="w-5 h-5 lg:w-6 lg:h-6" strokeWidth={1.5} />
+                  </div>
+                </div>
 
-              <div className="space-y-6 relative z-10">
-                {/* Title */}
-                <h3 className="font-serif text-xl lg:text-2xl text-foreground leading-tight pr-12">
-                  {service.title}
-                </h3>
+                {/* Content */}
+                <div className="flex-1 space-y-3">
+                  <div>
+                    <h3 className="font-serif text-base lg:text-lg font-semibold text-foreground leading-tight mb-1">
+                      {service.title}
+                    </h3>
+                    <p className="text-xs lg:text-sm text-muted-foreground italic">
+                      {service.subtitle}
+                    </p>
+                  </div>
 
-                {/* Subtitle */}
-                <p className="text-sm font-medium text-foreground/80 italic">
-                  {service.subtitle}
-                </p>
+                  {/* Points as inline list */}
+                  <div className="flex flex-wrap gap-2">
+                    {service.points.map((point, pointIndex) => (
+                      <span
+                        key={pointIndex}
+                        className="text-xs px-2 py-1 bg-foreground/5 text-foreground/70 rounded-sm"
+                      >
+                        {point}
+                      </span>
+                    ))}
+                  </div>
 
-                {/* Description */}
-                <p className="text-muted-foreground text-sm">
-                  {service.description}
-                </p>
-
-                {/* Points */}
-                <ul className="space-y-2 pl-4 border-l-2 border-foreground/10">
-                  {service.points.map((point, pointIndex) => (
-                    <li
-                      key={pointIndex}
-                      className="text-foreground/70 text-sm"
-                    >
-                      {point}
-                    </li>
-                  ))}
-                </ul>
-
-                {/* Closing Statement */}
-                <p className="text-foreground font-medium text-sm leading-relaxed whitespace-pre-line pt-2">
-                  {service.closing}
-                </p>
+                  {/* Closing Statement */}
+                  <p className="text-xs lg:text-sm text-foreground font-medium leading-relaxed pt-1">
+                    {service.closing}
+                  </p>
+                </div>
               </div>
             </div>
           ))}

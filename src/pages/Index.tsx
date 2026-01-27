@@ -1,7 +1,7 @@
 import Hero from "@/components/Hero";
+import Services from "@/components/Services";
 import Problem from "@/components/Problem";
 import About from "@/components/About";
-import Services from "@/components/Services";
 import ContentColumns from "@/components/ContentColumns";
 import Book from "@/components/Book";
 import FinalCTA from "@/components/FinalCTA";
@@ -11,9 +11,9 @@ const Index = () => {
   return (
     <main className="overflow-hidden">
       <Hero />
+      <Services />
       <Problem />
       <About />
-      <Services />
       <ContentColumns />
       <Book />
       <FinalCTA />

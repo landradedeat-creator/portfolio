@@ -25,37 +25,36 @@ const ContentColumns = () => {
   ];
 
   return (
-    <section className="section-padding bg-background">
+    <section className="section-padding-sm bg-background">
       <div className="container-custom">
-        <div className="max-w-2xl mx-auto text-center space-y-6 mb-16">
-          <p className="text-sm font-medium tracking-widest uppercase text-muted-foreground">
+        <div className="text-center mb-8">
+          <p className="text-xs sm:text-sm font-semibold tracking-[0.2em] uppercase text-muted-foreground mb-3">
             Conteúdo
           </p>
           <h2 className="heading-lg text-foreground">
             Ideias que orientam decisões.
           </h2>
-          <div className="divider mx-auto" />
         </div>
 
-        <div className="grid md:grid-cols-3 gap-8">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
           {columns.map((column, index) => (
             <div
               key={index}
               className="group cursor-default"
             >
-              <div className="space-y-6">
-                <div className="aspect-square overflow-hidden bg-muted">
+              <div className="space-y-4">
+                <div className="aspect-[4/3] overflow-hidden bg-muted">
                   <img
                     src={column.image}
                     alt={column.alt}
                     className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                   />
                 </div>
-                <div className="space-y-3">
-                  <h3 className="text-xl font-serif font-medium text-foreground">
+                <div className="space-y-2">
+                  <h3 className="text-base sm:text-lg font-serif font-semibold text-foreground">
                     {column.title}
                   </h3>
-                  <p className="text-muted-foreground leading-relaxed">
+                  <p className="text-sm text-muted-foreground leading-relaxed">
                     {column.description}
                   </p>
                 </div>
