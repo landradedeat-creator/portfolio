@@ -55,15 +55,15 @@ const About = () => {
             <div className="grid sm:grid-cols-3 gap-4 py-4 border-y border-foreground/10">
               <div className="text-center sm:text-left">
                 <p className="text-xs text-muted-foreground uppercase tracking-wide mb-1">Formação</p>
-                <p className="text-sm font-medium text-foreground">Policial civil</p>
+                <p className="text-sm font-medium text-foreground">Proteção de dados, Tecnologia e Direito</p>
               </div>
               <div className="text-center sm:text-left">
                 <p className="text-xs text-muted-foreground uppercase tracking-wide mb-1">Método</p>
-                <p className="text-sm font-medium text-foreground">Jurista</p>
+                <p className="text-sm font-medium text-foreground">Gestão de problemas do mundo Real</p>
               </div>
               <div className="text-center sm:text-left">
                 <p className="text-xs text-muted-foreground uppercase tracking-wide mb-1">Especialização</p>
-                <p className="text-sm font-medium text-foreground">Tecnologia</p>
+                <p className="text-sm font-medium text-foreground">IA, automações e VibeCoding</p>
               </div>
             </div>
 
