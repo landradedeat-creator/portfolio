@@ -1,5 +1,6 @@
 import { Instagram, Linkedin } from "lucide-react";
 import lucasAbout from "@/assets/lucas-about.jpg";
+import { useScrollAnimation } from "@/hooks/use-scroll-animation";
 
 const ThreadsIcon = () => (
   <svg
@@ -12,6 +13,8 @@ const ThreadsIcon = () => (
 );
 
 const About = () => {
+  const { ref, isVisible } = useScrollAnimation();
+
   const socialLinks = [
     { name: "Instagram", href: "https://www.instagram.com/lucas_andrade.lgpd", icon: Instagram },
     { name: "Threads", href: "https://www.threads.com/@lucas_andrade.lgpd", icon: ThreadsIcon },
@@ -19,11 +22,11 @@ const About = () => {
   ];
 
   return (
-    <section className="section-padding-sm bg-background">
+    <section ref={ref} className="section-padding-sm bg-background">
       <div className="container-custom">
         <div className="grid lg:grid-cols-5 gap-8 lg:gap-12 items-start">
           {/* Image - Smaller on desktop */}
-          <div className="lg:col-span-2 lg:sticky lg:top-20">
+          <div className={`lg:col-span-2 lg:sticky lg:top-20 transition-all duration-700 ease-out ${isVisible ? 'opacity-100 translate-x-0' : 'opacity-0 -translate-x-8'}`}>
             <div className="relative max-w-sm mx-auto lg:max-w-none">
               <div className="aspect-[4/5] overflow-hidden bg-muted">
                 <img
@@ -38,7 +41,7 @@ const About = () => {
           </div>
 
           {/* Content - 3 columns */}
-          <div className="lg:col-span-3 space-y-6">
+          <div className={`lg:col-span-3 space-y-6 transition-all duration-700 delay-200 ease-out ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
             <div className="space-y-3">
               <p className="text-xs sm:text-sm font-semibold tracking-[0.2em] uppercase text-muted-foreground">
                 Sobre
