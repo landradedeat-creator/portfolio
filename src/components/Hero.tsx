@@ -38,7 +38,7 @@ const Hero = () => {
             <div className="flex flex-col sm:flex-row gap-3 pt-2">
               <a href="https://wa.me/message/JWMGYJASEJXYL1" target="_blank" rel="noopener noreferrer" className="btn-primary">
                 <MessageCircle className="w-4 h-4 sm:w-5 sm:h-5" />
-                Falar comigo no WhatsApp
+                Agendar Conversa Estratégica
               </a>
               <a href="https://drive.google.com/file/d/1o_KRoUimxXa_JpHo_qIAU7K8wiIqZjYR/view?usp=drive_link" target="_blank" rel="noopener noreferrer" className="btn-secondary">
                 <Download className="w-4 h-4 sm:w-5 sm:h-5" />

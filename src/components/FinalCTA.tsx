@@ -40,7 +40,7 @@ const FinalCTA = () => {
             <div className="flex flex-col sm:flex-row justify-center gap-3 pt-4">
               <a href="https://wa.me/message/JWMGYJASEJXYL1" target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-2 px-6 py-3.5 sm:px-8 sm:py-4 bg-background text-foreground font-semibold transition-all rounded-sm hover:opacity-90 hover:-translate-y-0.5 text-sm sm:text-base" style={{ minHeight: '48px' }}>
                 <MessageCircle className="w-4 h-4 sm:w-5 sm:h-5" />
-                Falar comigo no WhatsApp
+                Agendar Conversa Estratégica
               </a>
               <a href="https://drive.google.com/file/d/1o_KRoUimxXa_JpHo_qIAU7K8wiIqZjYR/view?usp=drive_link" target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-2 px-6 py-3.5 sm:px-8 sm:py-4 bg-transparent text-background font-semibold border border-background/30 transition-all rounded-sm hover:border-background/60 hover:bg-background/5 text-sm sm:text-base" style={{ minHeight: '48px' }}>
                 <Download className="w-4 h-4 sm:w-5 sm:h-5" />
