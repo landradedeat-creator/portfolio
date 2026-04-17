@@ -4,7 +4,7 @@ const Problem = () => {
   const { ref, isVisible } = useScrollAnimation();
 
   return (
-    <section ref={ref} className="section-padding-sm bg-background">
+    <section ref={ref} id="manifesto" className="section-padding-sm bg-background">
       <div className="container-custom">
         <div className="max-w-4xl mx-auto">
           <div className={`text-center mb-8 transition-all duration-600 ease-out ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'}`}>

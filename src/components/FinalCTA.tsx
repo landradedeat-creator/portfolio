@@ -5,7 +5,7 @@ const FinalCTA = () => {
   const { ref, isVisible } = useScrollAnimation();
 
   return (
-    <section ref={ref} className="section-padding bg-foreground text-background">
+    <section ref={ref} id="contato" className="section-padding bg-foreground text-background">
       <div className="container-custom">
         <div className="max-w-4xl mx-auto">
           <div className={`text-center mb-8 transition-all duration-600 ease-out ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'}`}>

@@ -6,7 +6,6 @@
 
 @layer base {
   :root {
-    /* Warm, sophisticated neutral palette */
     --background: 40 25% 97%;
     --foreground: 220 15% 15%;
 
@@ -16,19 +15,15 @@
     --popover: 40 20% 99%;
     --popover-foreground: 220 15% 15%;
 
-    /* Deep charcoal - authority and trust */
     --primary: 220 15% 18%;
     --primary-foreground: 40 25% 97%;
 
-    /* Warm cream secondary */
     --secondary: 40 20% 94%;
     --secondary-foreground: 220 15% 18%;
 
-    /* Muted tones */
     --muted: 40 15% 92%;
     --muted-foreground: 220 10% 45%;
 
-    /* Subtle warm accent */
     --accent: 35 30% 88%;
     --accent-foreground: 220 15% 18%;
 
@@ -41,20 +36,16 @@
 
     --radius: 0.25rem;
 
-    /* Custom design tokens */
     --font-serif: 'Playfair Display', Georgia, serif;
     --font-sans: 'Inter', system-ui, sans-serif;
-    
-    /* Spacing rhythm - REDUCED for compactness */
+
     --section-padding: clamp(3rem, 6vw, 5rem);
     --section-padding-sm: clamp(2rem, 4vw, 3rem);
     --container-max: 1280px;
-    
-    /* Subtle shadows */
+
     --shadow-soft: 0 4px 20px -4px rgba(30, 35, 45, 0.08);
     --shadow-card: 0 2px 12px -2px rgba(30, 35, 45, 0.06);
-    
-    /* Animation timings */
+
     --ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
     --duration-base: 300ms;
   }
@@ -133,7 +124,6 @@
     text-wrap: balance;
   }
 
-  /* Enhanced typography with stronger hierarchy */
   .heading-xl {
     @apply text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-semibold tracking-tight;
   }
@@ -154,11 +144,10 @@
     @apply text-sm sm:text-base md:text-lg leading-relaxed font-normal;
   }
 
-  /* Button variants - consistent CTA styling */
   .btn-primary {
     @apply inline-flex items-center justify-center gap-2 px-6 py-3.5 sm:px-8 sm:py-4 bg-primary text-primary-foreground font-semibold transition-all rounded-sm text-sm sm:text-base;
     font-family: var(--font-sans);
-    min-height: 48px; /* Touch-friendly */
+    min-height: 48px;
   }
 
   .btn-primary:hover {
@@ -169,14 +158,13 @@
   .btn-secondary {
     @apply inline-flex items-center justify-center gap-2 px-6 py-3.5 sm:px-8 sm:py-4 bg-transparent text-foreground font-semibold border border-foreground/20 transition-all rounded-sm text-sm sm:text-base;
     font-family: var(--font-sans);
-    min-height: 48px; /* Touch-friendly */
+    min-height: 48px;
   }
 
   .btn-secondary:hover {
     @apply border-foreground/40 bg-foreground/5;
   }
 
-  /* Card styles */
   .card-minimal {
     @apply bg-card p-5 md:p-6 transition-all duration-300;
     box-shadow: var(--shadow-card);
@@ -187,15 +175,13 @@
     transform: translateY(-2px);
   }
 
-  /* Divider */
   .divider {
     @apply w-12 h-px bg-foreground/20;
   }
 
-  /* Social link */
   .social-link {
     @apply inline-flex items-center justify-center w-11 h-11 rounded-full border border-foreground/15 text-foreground/70 transition-all;
-    min-width: 44px; /* Touch-friendly */
+    min-width: 44px;
     min-height: 44px;
   }
 
@@ -204,16 +190,11 @@
   }
 }
 
-/* Fade in animation */
+/* ─── Animations ─── */
+
 @keyframes fadeInUp {
-  from {
-    opacity: 0;
-    transform: translateY(20px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
 }
 
 .animate-fade-in-up {
@@ -224,3 +205,66 @@
 .animation-delay-200 { animation-delay: 200ms; }
 .animation-delay-300 { animation-delay: 300ms; }
 .animation-delay-400 { animation-delay: 400ms; }
+
+/* Typewriter cursor blink */
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0; }
+}
+
+.animate-blink {
+  animation: blink 1s step-end infinite;
+}
+
+/* Hero image glow pulse */
+@keyframes image-glow {
+  0%, 100% { box-shadow: 0 0 0 1px hsl(var(--foreground) / 0.06), 0 4px 24px hsl(var(--foreground) / 0.04); }
+  50%       { box-shadow: 0 0 0 1px hsl(var(--foreground) / 0.14), 0 8px 40px hsl(var(--foreground) / 0.10); }
+}
+
+.hero-glow {
+  animation: image-glow 3.5s ease-in-out infinite;
+  border-radius: inherit;
+}
+
+/* ─── Custom Cursor ─── */
+
+@media (hover: hover) and (pointer: fine) {
+  body { cursor: none; }
+}
+
+.cursor-dot {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 7px;
+  height: 7px;
+  background: hsl(var(--foreground));
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%, -50%);
+  will-change: left, top;
+  transition: opacity 0.2s;
+}
+
+.cursor-ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 36px;
+  height: 36px;
+  border: 1.5px solid hsl(var(--foreground) / 0.35);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9998;
+  transform: translate(-50%, -50%);
+  will-change: left, top;
+  transition: width 0.25s ease, height 0.25s ease, border-color 0.25s ease;
+}
+
+.cursor-ring--active {
+  width: 52px;
+  height: 52px;
+  border-color: hsl(var(--foreground) / 0.5);
+}

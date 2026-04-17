@@ -13,7 +13,7 @@ const ContentColumns = () => {
   ];
 
   return (
-    <section ref={ref} className="section-padding-sm bg-background">
+    <section ref={ref} id="conteudo" className="section-padding-sm bg-background">
       <div className="container-custom">
         <div className={`text-center mb-8 transition-all duration-600 ease-out ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'}`}>
           <p className="text-xs sm:text-sm font-semibold tracking-[0.2em] uppercase text-muted-foreground mb-3">Conteúdo</p>
