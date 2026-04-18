@@ -3,13 +3,11 @@ import { useEffect, useRef, useState } from "react";
 const CustomCursor = () => {
   const dotRef = useRef<HTMLDivElement>(null);
   const ringRef = useRef<HTMLDivElement>(null);
-  const [visible, setVisible] = useState(false);
+  // Lazy init: computed synchronously on first render so refs are valid when useEffect runs
+  const [isTouch] = useState(() => window.matchMedia("(hover: none)").matches);
 
   useEffect(() => {
-    const isTouch = window.matchMedia("(hover: none)").matches;
     if (isTouch) return;
-
-    setVisible(true);
 
     const dot = dotRef.current;
     const ring = ringRef.current;
@@ -58,9 +56,9 @@ const CustomCursor = () => {
       document.removeEventListener("mouseleave", onMouseLeaveDoc);
       cancelAnimationFrame(animId);
     };
-  }, []);
+  }, [isTouch]);
 
-  if (!visible) return null;
+  if (isTouch) return null;
 
   return (
     <>
