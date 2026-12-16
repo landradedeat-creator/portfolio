@@ -6,7 +6,6 @@ Site pessoal de Lucas Andrade. Vite + React + TypeScript + Tailwind, publicado n
 
 ```sh
 npm install
-cp .env.example .env.local   # e preencha a chave do formulário
 npm run dev
 ```
 
@@ -20,16 +19,15 @@ npm run dev
 | Fotos e zip do kit para organizadores | `public/kit/` |
 | Imagem de compartilhamento (WhatsApp, LinkedIn) | `public/og-image.jpg` |
 
-## Formulário de contato
+## Contato
 
-Envia pelo [Web3Forms](https://web3forms.com) para `lucasandrade@trusterai.tech`. Precisa da variável `VITE_WEB3FORMS_KEY` no `.env.local` e na Vercel. Sem ela o formulário mostra o e-mail como alternativa.
-
-Link direto com assunto: `lucasandrade.space/?assunto=palestras#contato` (assuntos: `palestras`, `truster`, `mindmat`, `ipb`, `dungo`, `kit`, `outro`).
+Os botões de contato abrem o formulário nativo do Notion (base **Contatos do site (lucasandrade.space)**), cujo link fica em `links.formulario` no `src/content/site.ts`. Enquanto esse campo estiver vazio, os botões abrem um e-mail para `lucasandrade@trusterai.tech` já com o assunto.
 
 ## Atualizar o kit
 
 Troque as fotos em `public/kit/`, atualize as bios em `src/content/site.ts` e regere o zip:
 
 ```sh
+# gere o bio.txt com as bios atuais e então:
 cd public/kit && zip -X lucas-andrade-kit.zip bio.txt lucas-andrade-*.jpg
 ```

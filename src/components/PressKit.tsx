@@ -54,7 +54,7 @@ const BioBloco = ({ bio }: { bio: Bio }) => {
           {estado === "copiado" ? kit.botoes.copiado : kit.botoes.copiar}
         </button>
       </div>
-      <p ref={textoRef} className="text-sm text-muted-foreground leading-relaxed flex-1">
+      <p ref={textoRef} className="text-sm text-muted-foreground leading-relaxed flex-1 whitespace-pre-line">
         {bio.texto}
       </p>
       <p className="sr-only" aria-live="polite">
@@ -88,7 +88,7 @@ const PressKit = () => {
 
         {/* Bios */}
         <div
-          className={`grid lg:grid-cols-3 gap-4 lg:gap-5 mb-10 transition-all duration-700 delay-150 ease-out ${
+          className={`grid md:grid-cols-2 gap-4 lg:gap-5 mb-10 transition-all duration-700 delay-150 ease-out ${
             isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
           }`}
         >

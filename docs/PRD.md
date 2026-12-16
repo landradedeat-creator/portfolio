@@ -5,13 +5,15 @@
 **Versão:** 2.0, de 16/12/2026. Todas as decisões estão fechadas (seção 10).
 **Conteúdo:** `docs/conteudo-site.md` é a fonte única de todo o texto do site.
 
-> **Status (16/12/2026):** etapas 1 a 8 implementadas na branch `renovacao-2026` (build da Vercel ok; teste funcional do formulário, assuntos, links diretos, cópia das bios e downloads ok).
+> **Status (16/12/2026):** etapas 1 a 8 implementadas na branch `renovacao-2026`, com o build da Vercel ok.
+> **Mudança:** o formulário próprio (Web3Forms) saiu. O contato agora é um formulário nativo do Notion na base "Contatos do site (lucasandrade.space)". O link desse formulário fica em `links.formulario`, no `src/content/site.ts`. Sem o link, os botões abrem um e-mail já com o assunto. As seções 5.2, 5.3 e 6.9 abaixo ficam valendo só como histórico.
 > **Falta:**
-> 1. Cadastrar `VITE_WEB3FORMS_KEY` na Vercel e no `.env.local`.
-> 2. Revisão visual do Lucas no preview (com login na Vercel).
-> 3. `npm uninstall @radix-ui/react-accordion`. O pacote não é mais usado; a remoção atualiza o lockfile.
-> 4. Lighthouse.
-> 5. Merge na `main` com OK do Lucas (etapa 9).
+> 1. Montar as perguntas do formulário no Notion e publicar.
+> 2. Colar o link em `links.formulario`.
+> 3. Revisão visual no preview.
+> 4. `npm uninstall @radix-ui/react-accordion`.
+> 5. Lighthouse.
+> 6. Merge na `main` com OK do Lucas.
 
 ---
 

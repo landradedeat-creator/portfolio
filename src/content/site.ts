@@ -14,6 +14,8 @@ export const links = {
   livroPdf:
     "https://drive.google.com/file/d/1o_KRoUimxXa_JpHo_qIAU7K8wiIqZjYR/view?usp=drive_link",
   site: "https://lucasandrade.space",
+  /** Link público do formulário do Notion ("Contatos do site"). Enquanto vazio, os botões abrem um e-mail com o assunto preenchido. */
+  formulario: "",
 };
 
 export const instagramHandle = "@__l.andrade__";
@@ -32,6 +34,11 @@ export type AssuntoId = keyof typeof ASSUNTOS;
 
 export const isAssuntoId = (value: string | null): value is AssuntoId =>
   !!value && Object.prototype.hasOwnProperty.call(ASSUNTOS, value);
+
+/** Para onde vai cada botão de contato: o formulário do Notion ou, sem ele, um e-mail com o assunto. */
+export const contatoHref = (id: AssuntoId = "outro") =>
+  links.formulario ||
+  `mailto:${links.email}?subject=${encodeURIComponent(`[lucasandrade.space] ${ASSUNTOS[id]}`)}`;
 
 /* ─── Navegação ─── */
 
@@ -284,13 +291,24 @@ export type FotoKit = {
 };
 
 const bioCurta =
-  "Lucas Andrade é Oficial de Polícia Civil do RJ e encarregado de dados da Secretaria de Polícia Civil. Professor de proteção de dados e segurança pública, fundador da Truster e autor de Desobediência Criativa. Bicampeão brasileiro de jiu-jitsu.";
+  "Lucas Andrade é pai e marido, policial civil formado Jaguar 442 pela CORE/RJ e encarregado de proteção de dados pessoais na SEPOL/RJ. Master of Laws em Direito, Inovação e Tecnologia pela FGV, professor, palestrante e bicampeão brasileiro de jiu-jitsu.";
 
 const bioMedia =
-  "Lucas Andrade é Oficial de Polícia Civil do RJ há mais de 10 anos e encarregado de dados da Secretaria de Polícia Civil. Criou do zero uma área de proteção de dados, levou o índice de maturidade de 11% para 52% e treinou mais de 1.000 pessoas. É professor na pós-graduação em Direito Digital da FEMPERJ e dá aulas na EMERJ, na ESISPERJ e na ACADEPOL. Tem LL.M. em Direito, Inovação e Tecnologia pela FGV Rio. Fundou a Truster, consultoria de tecnologia e IA para pequenas e médias empresas, e a MINDMAT, programa de jiu-jitsu nas escolas. É autor de Desobediência Criativa e bicampeão brasileiro de jiu-jitsu.";
+  "Lucas Andrade é pai e marido. Policial civil, formado Jaguar 442 pela CORE/RJ, é encarregado de proteção de dados pessoais na SEPOL/RJ e Master of Laws em Direito, Inovação e Tecnologia pela FGV. É colaborador externo da Comissão de Proteção de Dados Pessoais da OAB-RJ/Barra da Tijuca e coordenador pedagógico do Conexões Seguras. Professor e palestrante, leva para empresas e instituições o que aprende na prática. No tatame, é bicampeão brasileiro de jiu-jitsu.";
 
 const bioPalco =
-  "Nosso próximo convidado é policial há mais de dez anos, professor de proteção de dados e fundador de uma consultoria de tecnologia e inteligência artificial. Fora do trabalho, é bicampeão brasileiro de jiu-jitsu. E escreveu um livro sobre inovar justamente onde todo mundo diz que não dá. Com vocês, Lucas Andrade.";
+  "Nosso próximo convidado é pai e marido. É policial civil, formado pela CORE do Rio de Janeiro, e encarregado de proteção de dados da Secretaria de Polícia Civil. Master of Laws pela FGV, coordena o Conexões Seguras e é bicampeão brasileiro de jiu-jitsu. Com vocês, Lucas Andrade.";
+
+const bioLista = [
+  "Pai e marido",
+  "Policial civil · formado Jaguar 442 pela CORE/RJ",
+  "Bicampeão brasileiro de jiu-jitsu",
+  "Master of Laws em Direito, Inovação e Tecnologia pela FGV",
+  "Encarregado de proteção de dados pessoais na SEPOL/RJ",
+  "Colaborador externo da Comissão de Proteção de Dados Pessoais da OAB-RJ/Barra da Tijuca",
+  "Coordenador pedagógico do Conexões Seguras",
+  "Professor e palestrante",
+].join("\n");
 
 export const kit = {
   eyebrow: "Para organizadores",
@@ -301,6 +319,7 @@ export const kit = {
     { id: "curta", titulo: "Bio curta", uso: "Para card de evento", texto: bioCurta },
     { id: "media", titulo: "Bio média", uso: "Para programa ou site do evento", texto: bioMedia },
     { id: "palco", titulo: "Para anunciar no palco", uso: "Para ler em voz alta", texto: bioPalco },
+    { id: "lista", titulo: "Formato lista", uso: "Para slide ou card de palestrante", texto: bioLista },
   ] as Bio[],
   fotosRotulo: "Fotos",
   fotos: [
@@ -342,19 +361,9 @@ export const kit = {
 export const contato = {
   eyebrow: "Contato",
   titulo: "Vamos conversar.",
-  texto: "Escolha o assunto e me escreva. Quem lê e responde sou eu.",
-  rotulos: { assunto: "Assunto", nome: "Nome", email: "E-mail", mensagem: "Mensagem" },
-  botao: "Enviar mensagem",
-  enviando: "Enviando…",
-  erros: {
-    nome: "Me diz seu nome.",
-    email: "Esse e-mail parece incompleto.",
-    mensagem: "Conta um pouco mais (pelo menos 10 caracteres).",
-  },
-  sucesso: "Mensagem enviada. Obrigado! Vou te responder no e-mail que você deixou.",
-  enviarOutra: "Enviar outra mensagem",
-  erroEnvio:
-    "Não consegui enviar agora. Sua mensagem continua aí em cima. Tenta de novo ou me escreve direto em",
+  texto:
+    "Me conta o que você precisa: palestra, aula, um dos projetos ou outro assunto. Quem lê e responde sou eu.",
+  botao: "Abrir formulário",
   privacidade: "Seus dados servem só para eu te responder. Não entram em lista nenhuma.",
   alternativaEmail: "Prefere e-mail direto?",
   alternativaInstagram: "Ou me acompanhe no Instagram",

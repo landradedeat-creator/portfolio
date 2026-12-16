@@ -1,41 +1,24 @@
-import { createContext, useCallback, useContext, useState, type ReactNode } from "react";
-import { isAssuntoId, type AssuntoId } from "@/content/site";
+import { createContext, useCallback, useContext, type ReactNode } from "react";
+import { contatoHref, type AssuntoId } from "@/content/site";
 
 type ContactContextValue = {
-  assunto: AssuntoId;
-  setAssunto: (id: AssuntoId) => void;
-  abrirContato: (id: AssuntoId) => void;
+  /** Abre o formulário do Notion (ou, sem ele, um e-mail já com o assunto) em nova aba. */
+  abrirContato: (id?: AssuntoId) => void;
 };
 
 const ContactContext = createContext<ContactContextValue | null>(null);
 
-const assuntoInicial = (): AssuntoId => {
-  if (typeof window === "undefined") return "outro";
-  const param = new URLSearchParams(window.location.search).get("assunto");
-  return isAssuntoId(param) ? param : "outro";
-};
-
 export const ContactProvider = ({ children }: { children: ReactNode }) => {
-  const [assunto, setAssunto] = useState<AssuntoId>(assuntoInicial);
-
-  const abrirContato = useCallback((id: AssuntoId) => {
-    setAssunto(id);
-    const section = document.getElementById("contato");
-    if (!section) return;
-    const reduzir = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    section.scrollIntoView({ behavior: reduzir ? "auto" : "smooth" });
-    // Foca o primeiro campo depois da rolagem, sem pular a página de novo
-    window.setTimeout(
-      () => document.getElementById("contato-nome")?.focus({ preventScroll: true }),
-      reduzir ? 0 : 600
-    );
+  const abrirContato = useCallback((id: AssuntoId = "outro") => {
+    const href = contatoHref(id);
+    if (href.startsWith("mailto:")) {
+      window.location.href = href;
+    } else {
+      window.open(href, "_blank", "noopener,noreferrer");
+    }
   }, []);
 
-  return (
-    <ContactContext.Provider value={{ assunto, setAssunto, abrirContato }}>
-      {children}
-    </ContactContext.Provider>
-  );
+  return <ContactContext.Provider value={{ abrirContato }}>{children}</ContactContext.Provider>;
 };
 
 // eslint-disable-next-line react-refresh/only-export-components

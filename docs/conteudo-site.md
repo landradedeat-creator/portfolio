@@ -1,6 +1,6 @@
 # Conteúdo do site — lucasandrade.space
 
-**Status:** RASCUNHO, aguardando aprovação do Lucas.
+**Status:** APROVADO, com os ajustes de bio e contato de 16/12/2026.
 **Regra para o Claude Code:** copie os textos como estão. Não reescreva. Um trecho marcado com `TODO:` fica com `TODO:` no lugar.
 
 ---
@@ -157,14 +157,24 @@
 - **Título:** Vai me receber no seu evento?
 - **Texto:** Bio, fotos e temas prontos para usar na divulgação. Copie, baixe e, se faltar alguma coisa, é só me chamar.
 
-### Bio curta (para card de evento, 38 palavras)
-> Lucas Andrade é Oficial de Polícia Civil do RJ e encarregado de dados da Secretaria de Polícia Civil. Professor de proteção de dados e segurança pública, fundador da Truster e autor de Desobediência Criativa. Bicampeão brasileiro de jiu-jitsu.
+### Bio curta (para card de evento)
+> Lucas Andrade é pai e marido, policial civil formado Jaguar 442 pela CORE/RJ e encarregado de proteção de dados pessoais na SEPOL/RJ. Master of Laws em Direito, Inovação e Tecnologia pela FGV, professor, palestrante e bicampeão brasileiro de jiu-jitsu.
 
-### Bio média (para programa ou site do evento, 107 palavras)
-> Lucas Andrade é Oficial de Polícia Civil do RJ há mais de 10 anos e encarregado de dados da Secretaria de Polícia Civil. Criou do zero uma área de proteção de dados, levou o índice de maturidade de 11% para 52% e treinou mais de 1.000 pessoas. É professor na pós-graduação em Direito Digital da FEMPERJ e dá aulas na EMERJ, na ESISPERJ e na ACADEPOL. Tem LL.M. em Direito, Inovação e Tecnologia pela FGV Rio. Fundou a Truster, consultoria de tecnologia e IA para pequenas e médias empresas, e a MINDMAT, programa de jiu-jitsu nas escolas. É autor de Desobediência Criativa e bicampeão brasileiro de jiu-jitsu.
+### Bio média (para programa ou site do evento)
+> Lucas Andrade é pai e marido. Policial civil, formado Jaguar 442 pela CORE/RJ, é encarregado de proteção de dados pessoais na SEPOL/RJ e Master of Laws em Direito, Inovação e Tecnologia pela FGV. É colaborador externo da Comissão de Proteção de Dados Pessoais da OAB-RJ/Barra da Tijuca e coordenador pedagógico do Conexões Seguras. Professor e palestrante, leva para empresas e instituições o que aprende na prática. No tatame, é bicampeão brasileiro de jiu-jitsu.
 
-### Para anunciar no palco (para ler em voz alta, cerca de 20 segundos)
-> Nosso próximo convidado é policial há mais de dez anos, professor de proteção de dados e fundador de uma consultoria de tecnologia e inteligência artificial. Fora do trabalho, é bicampeão brasileiro de jiu-jitsu. E escreveu um livro sobre inovar justamente onde todo mundo diz que não dá. Com vocês, Lucas Andrade.
+### Para anunciar no palco (para ler em voz alta)
+> Nosso próximo convidado é pai e marido. É policial civil, formado pela CORE do Rio de Janeiro, e encarregado de proteção de dados da Secretaria de Polícia Civil. Master of Laws pela FGV, coordena o Conexões Seguras e é bicampeão brasileiro de jiu-jitsu. Com vocês, Lucas Andrade.
+
+### Formato lista (para slide ou card de palestrante)
+- Pai e marido
+- Policial civil · formado Jaguar 442 pela CORE/RJ
+- Bicampeão brasileiro de jiu-jitsu
+- Master of Laws em Direito, Inovação e Tecnologia pela FGV
+- Encarregado de proteção de dados pessoais na SEPOL/RJ
+- Colaborador externo da Comissão de Proteção de Dados Pessoais da OAB-RJ/Barra da Tijuca
+- Coordenador pedagógico do Conexões Seguras
+- Professor e palestrante
 
 ### Fotos
 | Rótulo | Arquivo | Origem |
@@ -197,18 +207,12 @@ PARA ANUNCIAR NO PALCO
 
 - **Eyebrow:** Contato
 - **Título:** Vamos conversar.
-- **Texto:** Escolha o assunto e me escreva. Quem lê e responde sou eu.
-- **Rótulos dos campos:** Assunto · Nome · E-mail · Mensagem
-- **Opções de assunto:** Palestras e aulas · Truster · MINDMAT · Inovação pelas Bordas · O Dungo e o Pai · Material para evento · Outro assunto
-- **Botão:** Enviar mensagem · durante o envio: Enviando…
-- **Erros dos campos:**
-  - Nome: Me diz seu nome.
-  - E-mail: Esse e-mail parece incompleto.
-  - Mensagem: Conta um pouco mais (pelo menos 10 caracteres).
-- **Sucesso:** Mensagem enviada. Obrigado! Vou te responder no e-mail que você deixou. · botão: Enviar outra mensagem
-- **Erro de envio:** Não consegui enviar agora. Sua mensagem continua aí em cima. Tenta de novo ou me escreve direto em lucasandrade@trusterai.tech.
+- **Texto:** Me conta o que você precisa: palestra, aula, um dos projetos ou outro assunto. Quem lê e responde sou eu.
+- **Botão:** Abrir formulário (→ formulário nativo do Notion, base "Contatos do site (lucasandrade.space)", nova aba)
+- **Campos no Notion:** Assunto (a pessoa escolhe) · Nome · E-mail · Empresa ou instituição · Mensagem
 - **Privacidade (texto pequeno):** Seus dados servem só para eu te responder. Não entram em lista nenhuma.
 - **Alternativas:** Prefere e-mail direto? lucasandrade@trusterai.tech · Ou me acompanhe no Instagram.
+- **Botões "Falar sobre…" nos projetos, palestras e kit:** abrem o mesmo formulário. Enquanto o link do formulário não estiver no site, abrem um e-mail já com o assunto.
 
 ---
 
@@ -216,4 +220,5 @@ PARA ANUNCIAR NO PALCO
 
 - © {ano} Lucas Andrade
 - Desobediência criativa, com método.
+- Foto: @israwfotografia (link para o Instagram do fotógrafo)
 - Ícones: Instagram · LinkedIn
