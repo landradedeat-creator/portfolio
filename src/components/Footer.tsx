@@ -7,7 +7,17 @@ const Footer = () => {
       <div className="container-custom">
         <div className="flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-muted-foreground">
           <p>© {new Date().getFullYear()} Lucas Andrade</p>
-          <p className="text-center font-serif italic">{rodape.frase}</p>
+          <div className="text-center space-y-1">
+            <p className="font-serif italic">{rodape.frase}</p>
+            <a
+              href={rodape.fotoCredito.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="block text-xs text-muted-foreground/80 hover:text-foreground transition-colors"
+            >
+              {rodape.fotoCredito.label}
+            </a>
+          </div>
           <div className="flex items-center gap-2">
             <a
               href={links.instagram}

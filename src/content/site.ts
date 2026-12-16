@@ -364,4 +364,5 @@ export const contato = {
 
 export const rodape = {
   frase: "Desobediência criativa, com método.",
+  fotoCredito: { label: "Foto: @israwfotografia", href: "https://www.instagram.com/israwfotografia" },
 };
