@@ -1,16 +1,27 @@
 import { useState, useEffect } from "react";
 
+const prefereMenosMovimento = () =>
+  typeof window !== "undefined" &&
+  window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
 export function useTypewriter(text: string, speed = 45, startDelay = 500) {
-  const [displayed, setDisplayed] = useState("");
-  const [isDone, setIsDone] = useState(false);
+  const [displayed, setDisplayed] = useState(() => (prefereMenosMovimento() ? text : ""));
+  const [isDone, setIsDone] = useState(() => prefereMenosMovimento());
 
   useEffect(() => {
+    if (prefereMenosMovimento()) {
+      setDisplayed(text);
+      setIsDone(true);
+      return;
+    }
+
     setDisplayed("");
     setIsDone(false);
+    let interval: ReturnType<typeof setInterval> | undefined;
 
     const delayTimer = setTimeout(() => {
       let i = 0;
-      const interval = setInterval(() => {
+      interval = setInterval(() => {
         i++;
         setDisplayed(text.slice(0, i));
         if (i >= text.length) {
@@ -18,10 +29,12 @@ export function useTypewriter(text: string, speed = 45, startDelay = 500) {
           clearInterval(interval);
         }
       }, speed);
-      return () => clearInterval(interval);
     }, startDelay);
 
-    return () => clearTimeout(delayTimer);
+    return () => {
+      clearTimeout(delayTimer);
+      if (interval) clearInterval(interval);
+    };
   }, [text, speed, startDelay]);
 
   return { displayed, isDone };
