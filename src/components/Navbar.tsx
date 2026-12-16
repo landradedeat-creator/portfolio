@@ -1,19 +1,15 @@
 import { useState, useEffect } from "react";
-import { Menu, X, Moon, Sun, MessageCircle } from "lucide-react";
+import { Menu, X, Moon, Sun, Mail } from "lucide-react";
+import { nav } from "@/content/site";
+import { useContact } from "@/contexts/ContactContext";
 
-const navLinks = [
-  { label: "Serviços", href: "#servicos" },
-  { label: "Manifesto", href: "#manifesto" },
-  { label: "Sobre", href: "#sobre" },
-  { label: "Conteúdo", href: "#conteudo" },
-  { label: "Livro", href: "#book" },
-  { label: "FAQ", href: "#faq" },
-];
+const navLinks = nav.links;
 
 const Navbar = () => {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [isDark, setIsDark] = useState(false);
+  const { abrirContato } = useContact();
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -55,12 +51,12 @@ const Navbar = () => {
             Lucas Andrade
           </button>
 
-          <nav className="hidden lg:flex items-center gap-7">
+          <nav className="hidden lg:flex items-center gap-6 xl:gap-7">
             {navLinks.map((link) => (
               <button
                 key={link.href}
                 onClick={() => scrollTo(link.href)}
-                className="text-sm text-muted-foreground hover:text-foreground transition-colors font-medium"
+                className="text-sm text-muted-foreground hover:text-foreground transition-colors font-medium whitespace-nowrap"
               >
                 {link.label}
               </button>
@@ -76,15 +72,14 @@ const Navbar = () => {
               {isDark ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
             </button>
 
-            <a
-              href="https://wa.me/message/JWMGYJASEJXYL1"
-              target="_blank"
-              rel="noopener noreferrer"
+            <button
+              type="button"
+              onClick={() => abrirContato("outro")}
               className="hidden sm:inline-flex items-center gap-2 px-4 py-2 bg-primary text-primary-foreground text-sm font-semibold rounded-sm hover:opacity-90 transition-opacity"
             >
-              <MessageCircle className="w-3.5 h-3.5" />
-              Conversar
-            </a>
+              <Mail className="w-3.5 h-3.5" />
+              {nav.cta}
+            </button>
 
             <button
               onClick={() => setMenuOpen(!menuOpen)}
@@ -109,15 +104,17 @@ const Navbar = () => {
                 {link.label}
               </button>
             ))}
-            <a
-              href="https://wa.me/message/JWMGYJASEJXYL1"
-              target="_blank"
-              rel="noopener noreferrer"
+            <button
+              type="button"
+              onClick={() => {
+                setMenuOpen(false);
+                abrirContato("outro");
+              }}
               className="inline-flex items-center gap-2 px-4 py-3 bg-primary text-primary-foreground text-sm font-semibold rounded-sm mt-3"
             >
-              <MessageCircle className="w-4 h-4" />
-              Agendar Conversa Estratégica
-            </a>
+              <Mail className="w-4 h-4" />
+              {nav.cta}
+            </button>
           </nav>
         </div>
       )}

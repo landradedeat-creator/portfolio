@@ -1,7 +1,8 @@
 import { Download } from "lucide-react";
 import { useRef } from "react";
-import bookCover from "@/assets/book-cover.jpg";
+import bookCover from "@/assets/book-cover.webp";
 import { useScrollAnimation } from "@/hooks/use-scroll-animation";
+import { livro, links } from "@/content/site";
 
 const Book = () => {
   const { ref, isVisible } = useScrollAnimation();
@@ -24,9 +25,10 @@ const Book = () => {
   return (
     <section
       ref={ref}
-      id="book"
-      className="section-padding-sm bg-primary text-primary-foreground"
+      id="livro"
+      className="section-padding-sm bg-primary text-primary-foreground scroll-mt-16"
     >
+      <span id="book" className="block scroll-mt-16" aria-hidden="true" />
       <div className="container-custom">
         <div className="grid lg:grid-cols-2 gap-8 lg:gap-12 items-center">
           <div
@@ -36,31 +38,28 @@ const Book = () => {
           >
             <div className="space-y-3">
               <p className="text-xs sm:text-sm font-semibold tracking-[0.2em] uppercase text-primary-foreground/60">
-                Livro
+                {livro.eyebrow}
               </p>
-              <h2 className="heading-lg">Pensar é um ato de coragem.</h2>
+              <h2 className="heading-lg">{livro.titulo}</h2>
             </div>
 
             <div className="space-y-4 text-sm sm:text-base">
               <p className="text-primary-foreground/85">
-                "Desobediência Criativa" não é sobre quebrar regras. É sobre
-                pensar criticamente dentro delas.
+                <span className="font-serif italic">{livro.tituloObra}</span>
+                {livro.texto1Depois}
               </p>
-              <p className="text-primary-foreground/70">
-                O PDF é disponibilizado gratuitamente porque autoridade se
-                demonstra — não se anuncia.
-              </p>
+              <p className="text-primary-foreground/70">{livro.texto2}</p>
             </div>
 
             <a
-              href="https://drive.google.com/file/d/1o_KRoUimxXa_JpHo_qIAU7K8wiIqZjYR/view?usp=drive_link"
+              href={links.livroPdf}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center justify-center gap-2 px-6 py-3.5 sm:px-8 sm:py-4 bg-primary-foreground text-primary font-semibold transition-all rounded-sm hover:opacity-90 hover:-translate-y-0.5 text-sm sm:text-base"
               style={{ minHeight: "48px" }}
             >
               <Download className="w-4 h-4 sm:w-5 sm:h-5" />
-              Baixar PDF gratuito
+              {livro.cta}
             </a>
           </div>
 
@@ -79,7 +78,11 @@ const Book = () => {
               <div className="aspect-square overflow-hidden">
                 <img
                   src={bookCover}
-                  alt="Desobediência Criativa - Livro de Lucas Andrade"
+                  alt={livro.capaAlt}
+                  width={800}
+                  height={1236}
+                  loading="lazy"
+                  decoding="async"
                   className="w-full h-full object-cover"
                 />
               </div>
