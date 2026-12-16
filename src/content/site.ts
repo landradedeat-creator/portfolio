@@ -15,7 +15,7 @@ export const links = {
     "https://drive.google.com/file/d/1o_KRoUimxXa_JpHo_qIAU7K8wiIqZjYR/view?usp=drive_link",
   site: "https://lucasandrade.space",
   /** Link público do formulário do Notion ("Contatos do site"). Enquanto vazio, os botões abrem um e-mail com o assunto preenchido. */
-  formulario: "",
+  formulario: "https://app.notion.com/p/4381eab58b9481d8a5a4c68dc61857cd?pvs=106",
 };
 
 export const instagramHandle = "@__l.andrade__";
@@ -189,7 +189,7 @@ export const sobre = {
     {
       destaque: true,
       texto:
-        "Sou Oficial de Polícia Civil do RJ há mais de 10 anos e encarregado de dados da Secretaria de Polícia Civil.",
+        "Sou Policial Civil há mais de 10 anos, Jaguar 442 pela CORE/RJ, e encarregado de proteção de dados pessoais na SEPOL/RJ.",
     },
     {
       destaque: false,
@@ -291,17 +291,17 @@ export type FotoKit = {
 };
 
 const bioCurta =
-  "Lucas Andrade é pai e marido, policial civil formado Jaguar 442 pela CORE/RJ e encarregado de proteção de dados pessoais na SEPOL/RJ. Master of Laws em Direito, Inovação e Tecnologia pela FGV, professor, palestrante e bicampeão brasileiro de jiu-jitsu.";
+  "Lucas Andrade é pai e marido. Policial Civil, Jaguar 442 pela CORE/RJ, e encarregado de proteção de dados pessoais na SEPOL/RJ. Master of Laws em Direito, Inovação e Tecnologia pela FGV, professor, palestrante e bicampeão brasileiro de jiu-jitsu.";
 
 const bioMedia =
-  "Lucas Andrade é pai e marido. Policial civil, formado Jaguar 442 pela CORE/RJ, é encarregado de proteção de dados pessoais na SEPOL/RJ e Master of Laws em Direito, Inovação e Tecnologia pela FGV. É colaborador externo da Comissão de Proteção de Dados Pessoais da OAB-RJ/Barra da Tijuca e coordenador pedagógico do Conexões Seguras. Professor e palestrante, leva para empresas e instituições o que aprende na prática. No tatame, é bicampeão brasileiro de jiu-jitsu.";
+  "Lucas Andrade é pai e marido. Policial Civil, Jaguar 442 pela CORE/RJ, é encarregado de proteção de dados pessoais na SEPOL/RJ e Master of Laws em Direito, Inovação e Tecnologia pela FGV. É colaborador externo da Comissão de Proteção de Dados Pessoais da OAB-RJ/Barra da Tijuca e coordenador pedagógico do Conexões Seguras. Professor e palestrante, leva para empresas e instituições o que aprende na prática. No tatame, é bicampeão brasileiro de jiu-jitsu.";
 
 const bioPalco =
-  "Nosso próximo convidado é pai e marido. É policial civil, formado pela CORE do Rio de Janeiro, e encarregado de proteção de dados da Secretaria de Polícia Civil. Master of Laws pela FGV, coordena o Conexões Seguras e é bicampeão brasileiro de jiu-jitsu. Com vocês, Lucas Andrade.";
+  "Nosso próximo convidado é pai e marido. É Policial Civil, Jaguar 442 pela CORE do Rio de Janeiro, e encarregado de proteção de dados da Secretaria de Polícia Civil. Master of Laws pela FGV, coordena o Conexões Seguras e é bicampeão brasileiro de jiu-jitsu. Com vocês, Lucas Andrade.";
 
 const bioLista = [
   "Pai e marido",
-  "Policial civil · formado Jaguar 442 pela CORE/RJ",
+  "Policial Civil, Jaguar 442 pela CORE/RJ",
   "Bicampeão brasileiro de jiu-jitsu",
   "Master of Laws em Direito, Inovação e Tecnologia pela FGV",
   "Encarregado de proteção de dados pessoais na SEPOL/RJ",
