@@ -15,7 +15,7 @@ export const links = {
     "https://drive.google.com/file/d/1o_KRoUimxXa_JpHo_qIAU7K8wiIqZjYR/view?usp=drive_link",
   site: "https://lucasandrade.space",
   /** Link público do formulário do Notion ("Contatos do site"). Enquanto vazio, os botões abrem um e-mail com o assunto preenchido. */
-  formulario: "https://app.notion.com/p/4381eab58b9481d8a5a4c68dc61857cd?pvs=106",
+  formulario: "https://wirehaired-emperor-a12.notion.site/4381eab58b9481d8a5a4c68dc61857cd?pvs=105",
 };
 
 export const instagramHandle = "@__l.andrade__";

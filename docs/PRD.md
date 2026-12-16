@@ -9,7 +9,7 @@
 > **Mudança:** o formulário próprio (Web3Forms) saiu. O contato agora é um formulário nativo do Notion na base "Contatos do site (lucasandrade.space)". O link desse formulário fica em `links.formulario`, no `src/content/site.ts`. Sem o link, os botões abrem um e-mail já com o assunto. As seções 5.2, 5.3 e 6.9 abaixo ficam valendo só como histórico.
 > **Falta:**
 > 1. Montar as perguntas do formulário no Notion e publicar.
-> 2. Colar o link em `links.formulario`.
+> 2. ~~Colar o link em `links.formulario`~~ (feito: notion.site público).
 > 3. Revisão visual no preview.
 > 4. `npm uninstall @radix-ui/react-accordion`.
 > 5. Lighthouse.
